@@ -1,47 +1,7 @@
 # Colaberry Design System
 
-A complete brand + design system for **Colaberry — the School of Data Science & Analytics**:
-brand foundations, **201 design tokens** (light + dark), **20 accessible React components**, logo &
-asset exports, an interactive landing page, and a living documentation site.
-
-**License:** MIT · **Status:** v1.0 · **Hosting:** any static host (GitHub Pages ready)
-
-### 🚀 Quick start
-
-```bash
-npm start          # serve locally → http://localhost:3000  (or: npx serve .)
-```
-
-- **`index.html`** — the landing page (start here).
-- **`design-system.html`** — the living docs: tokens, live components, accessibility audit, logo rules, hand-off & prompting guides.
-
-### Use it in a project
-
-```html
-<link rel="stylesheet" href="styles.css">      <!-- tokens + fonts -->
-<script src="_ds_bundle.js"></script>           <!-- 20 components on window.ColaberryDesignSystem_098454 -->
-```
-
-Reference **semantic tokens** (`var(--brand-accent)`, `var(--surface-page)`, `var(--text-strong)`),
-and set `data-theme="dark"` on `<html>` for dark mode. Full steps: [`IMPLEMENTATION.md`](IMPLEMENTATION.md).
-
-### Deploy
-
-Push to GitHub and enable Pages (a workflow is included) — see [`DEPLOY.md`](DEPLOY.md).
-Works equally on Netlify, Vercel, or Cloudflare Pages with **no build step**.
-
-### Docs in this repo
-
-| File | What |
-|---|---|
-| [`BRAND.md`](BRAND.md) | Brand rules, voice, color, type, motion, accessibility, prompting |
-| [`IMPLEMENTATION.md`](IMPLEMENTATION.md) | Developer install guide (HTML, React/Vite/Next) |
-| [`DEPLOY.md`](DEPLOY.md) | Push & host (GitHub Pages, Netlify, Vercel) |
-| [`SKILL.md`](SKILL.md) | Agent-Skill wrapper for Claude / Claude Code |
-
----
-
-This project is also consumed by an automated compiler: link `styles.css` for tokens + fonts,
+A complete brand + design system for **Colaberry — the School of Data Science & Analytics**.
+This project is consumed by an automated compiler: link `styles.css` for tokens + fonts,
 and load `_ds_bundle.js` for the React components.
 
 > **Open `design-system.html`** for the living style guide (logo, theme, color, type,
@@ -183,5 +143,3 @@ All are token-driven and animated per the Motion guidelines (ease-out, brand dur
   of the mark, share it and I'll swap in the scalable version.
 - **Quicksand** is my closest open-source match to the custom *olaberry* logotype. Confirm or provide the real logotype font.
 - UI-kit imagery uses **labeled gradient placeholders** — provide real student/instructor photos to finalize.
-#   c o l a b e r r y - d e s i g n - s y s t e m  
- 
