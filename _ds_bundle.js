@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":3,"namespace":"ColaberryDesignSystem_098454","components":[{"name":"Accordion","sourcePath":"components/core/Accordion.jsx"},{"name":"Avatar","sourcePath":"components/core/Avatar.jsx"},{"name":"Badge","sourcePath":"components/core/Badge.jsx"},{"name":"Breadcrumb","sourcePath":"components/core/Breadcrumb.jsx"},{"name":"Button","sourcePath":"components/core/Button.jsx"},{"name":"Card","sourcePath":"components/core/Card.jsx"},{"name":"Carousel","sourcePath":"components/core/Carousel.jsx"},{"name":"Checkbox","sourcePath":"components/core/Checkbox.jsx"},{"name":"Dialog","sourcePath":"components/core/Dialog.jsx"},{"name":"Drawer","sourcePath":"components/core/Drawer.jsx"},{"name":"Input","sourcePath":"components/core/Input.jsx"},{"name":"Pagination","sourcePath":"components/core/Pagination.jsx"},{"name":"Popover","sourcePath":"components/core/Popover.jsx"},{"name":"Progress","sourcePath":"components/core/Progress.jsx"},{"name":"Skeleton","sourcePath":"components/core/Skeleton.jsx"},{"name":"Switch","sourcePath":"components/core/Switch.jsx"},{"name":"Table","sourcePath":"components/core/Table.jsx"},{"name":"Textarea","sourcePath":"components/core/Textarea.jsx"},{"name":"Toast","sourcePath":"components/core/Toast.jsx"},{"name":"Tooltip","sourcePath":"components/core/Tooltip.jsx"}],"sourceHashes":{"components/core/Accordion.jsx":"7f723d50ccb3","components/core/Avatar.jsx":"31e44eba8cc0","components/core/Badge.jsx":"a7eaff5c66e0","components/core/Breadcrumb.jsx":"70a7c059b6dc","components/core/Button.jsx":"743bf8196d3a","components/core/Card.jsx":"9128695a6e3b","components/core/Carousel.jsx":"32d39a3c7b97","components/core/Checkbox.jsx":"1234fac38bde","components/core/Dialog.jsx":"5546d1732c00","components/core/Drawer.jsx":"002789c5e7f2","components/core/Input.jsx":"b17416006ccf","components/core/Pagination.jsx":"c83839504ef4","components/core/Popover.jsx":"be044b8cad02","components/core/Progress.jsx":"060ad916d79f","components/core/Skeleton.jsx":"a00339768789","components/core/Switch.jsx":"dda1b7f891e5","components/core/Table.jsx":"34bcefbe3e5d","components/core/Textarea.jsx":"53c7e464d1d5","components/core/Toast.jsx":"36e8321d1a9b","components/core/Tooltip.jsx":"98775fb02133","guidelines/showcase.jsx":"8016c46bb9e8","landing.js":"338f1bfdd0cd","ui_kits/marketing-website/home.jsx":"f2d0585b6567","ui_kits/marketing-website/parts.jsx":"15b3c98dd221","ui_kits/marketing-website/program-enroll.jsx":"c838acdc9ad0"},"inlinedExternals":[],"unexposedExports":[]} */
+/* @ds-bundle: {"format":3,"namespace":"ColaberryDesignSystem_098454","components":[{"name":"Accordion","sourcePath":"components/core/Accordion.jsx"},{"name":"Avatar","sourcePath":"components/core/Avatar.jsx"},{"name":"Badge","sourcePath":"components/core/Badge.jsx"},{"name":"Breadcrumb","sourcePath":"components/core/Breadcrumb.jsx"},{"name":"Button","sourcePath":"components/core/Button.jsx"},{"name":"Card","sourcePath":"components/core/Card.jsx"},{"name":"Carousel","sourcePath":"components/core/Carousel.jsx"},{"name":"Checkbox","sourcePath":"components/core/Checkbox.jsx"},{"name":"Dialog","sourcePath":"components/core/Dialog.jsx"},{"name":"Drawer","sourcePath":"components/core/Drawer.jsx"},{"name":"Input","sourcePath":"components/core/Input.jsx"},{"name":"Pagination","sourcePath":"components/core/Pagination.jsx"},{"name":"Popover","sourcePath":"components/core/Popover.jsx"},{"name":"Progress","sourcePath":"components/core/Progress.jsx"},{"name":"Skeleton","sourcePath":"components/core/Skeleton.jsx"},{"name":"Switch","sourcePath":"components/core/Switch.jsx"},{"name":"Table","sourcePath":"components/core/Table.jsx"},{"name":"Textarea","sourcePath":"components/core/Textarea.jsx"},{"name":"Toast","sourcePath":"components/core/Toast.jsx"},{"name":"Tooltip","sourcePath":"components/core/Tooltip.jsx"}],"sourceHashes":{"components/core/Accordion.jsx":"7f723d50ccb3","components/core/Avatar.jsx":"31e44eba8cc0","components/core/Badge.jsx":"a7eaff5c66e0","components/core/Breadcrumb.jsx":"70a7c059b6dc","components/core/Button.jsx":"743bf8196d3a","components/core/Card.jsx":"9128695a6e3b","components/core/Carousel.jsx":"32d39a3c7b97","components/core/Checkbox.jsx":"1234fac38bde","components/core/Dialog.jsx":"5546d1732c00","components/core/Drawer.jsx":"002789c5e7f2","components/core/Input.jsx":"b17416006ccf","components/core/Pagination.jsx":"c83839504ef4","components/core/Popover.jsx":"be044b8cad02","components/core/Progress.jsx":"060ad916d79f","components/core/Skeleton.jsx":"a00339768789","components/core/Switch.jsx":"dda1b7f891e5","components/core/Table.jsx":"34bcefbe3e5d","components/core/Textarea.jsx":"53c7e464d1d5","components/core/Toast.jsx":"36e8321d1a9b","components/core/Tooltip.jsx":"98775fb02133","guidelines/showcase.jsx":"8016c46bb9e8","landing.js":"08a3fe63af52","ui_kits/marketing-website/home.jsx":"f2d0585b6567","ui_kits/marketing-website/parts.jsx":"15b3c98dd221","ui_kits/marketing-website/program-enroll.jsx":"c838acdc9ad0"},"inlinedExternals":[],"unexposedExports":[]} */
 
 (() => {
 
@@ -2278,109 +2278,271 @@ try { (() => {
     });
   }
 
-  /* ---------- Three.js berry field ---------- */
-  var berryLoop = null;
-  function initBerries() {
-    var canvas = document.getElementById('berry-canvas');
-    if (!canvas || !window.THREE) return;
-    var renderer;
-    try {
-      renderer = new THREE.WebGLRenderer({
-        canvas: canvas,
-        alpha: true,
-        antialias: true,
-        preserveDrawingBuffer: true
-      });
-    } catch (e) {
-      return;
-    }
-    var scene = new THREE.Scene();
-    var cam = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
-    cam.position.z = 17;
-    scene.add(new THREE.AmbientLight(0xffffff, 1.05));
-    var key = new THREE.DirectionalLight(0xffffff, 1.7);
-    key.position.set(4, 7, 9);
-    scene.add(key);
-    var rim = new THREE.DirectionalLight(0xcfe0e9, 0.7);
-    rim.position.set(-6, -4, -5);
-    scene.add(rim);
-    var group = new THREE.Group();
-    scene.add(group);
-    var COLS = [0xFB2832, 0x77BB4A, 0x367895, 0xFD5760, 0x8AC759, 0x4A86A2];
-    var geo = new THREE.SphereGeometry(1, 40, 40);
-    var berries = [];
-    var spots = [[-7.6, 3.4, -3, 1.30], [7.8, 3.8, -4, 1.05], [-8.6, -2.6, -2, 0.85], [8.4, -3.0, -3, 1.25], [-5.4, 0.6, -6, 0.65], [5.8, 1.0, -6, 0.75], [-3.2, 4.6, -7, 0.55], [3.4, -4.8, -6, 0.6], [0.4, 5.6, -8, 0.5], [-1.6, -5.2, -7, 0.45]];
-    spots.forEach(function (p, i) {
-      var mat = new THREE.MeshStandardMaterial({
-        color: COLS[i % COLS.length],
-        roughness: 0.32,
-        metalness: 0.04
-      });
-      var m = new THREE.Mesh(geo, mat);
-      m.position.set(p[0], p[1], p[2]);
-      m.scale.setScalar(p[3]);
-      m.userData = {
-        sp: 0.35 + i % 5 * 0.14,
-        ph: i * 1.7,
-        y0: p[1]
-      };
-      group.add(m);
-      berries.push(m);
-    });
-    function size() {
-      var w = canvas.clientWidth,
-        h = canvas.clientHeight;
-      if (!w || !h) return;
-      renderer.setSize(w, h, false);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      cam.aspect = w / h;
-      cam.updateProjectionMatrix();
-    }
-    size();
-    window.addEventListener('resize', function () {
-      size();
-      renderer.render(scene, cam);
-    });
+  /* ---------- Interactive data constellation (canvas 2D) ---------- */
+  function initHeroFx() {
+    var canvas = document.getElementById('hero-fx');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    var hero = document.querySelector('.hero');
 
-    // Always render at least one static frame (visible even without rAF / under RM)
-    renderer.render(scene, cam);
-    window.__berryDebug = {
-      renderer: renderer,
-      count: berries.length
+    // Brand palette (cherry / leaf / berry + tints), weighted toward cherry
+    var PAL = ['#FB2832', '#FB2832', '#77BB4A', '#367895', '#FD5760', '#8AC759', '#4A86A2'];
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = 0,
+      H = 0;
+    var nodes = [];
+    var ripples = [];
+    var pointer = {
+      x: -9999,
+      y: -9999,
+      active: false
     };
-    if (RM) return; // reduced motion: keep the static berry field, no float/parallax
+    function rgba(hex, a) {
+      var n = parseInt(hex.slice(1), 16);
+      return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')';
+    }
+    function build() {
+      var r = canvas.getBoundingClientRect();
+      W = r.width || canvas.clientWidth || (hero ? hero.clientWidth : 0) || window.innerWidth;
+      H = r.height || canvas.clientHeight || (hero ? hero.clientHeight : 0) || window.innerHeight;
+      if (!W || !H) return false;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // density scales with area, capped for performance
+      var count = Math.max(28, Math.min(110, Math.round(W * H / 15000)));
+      nodes = [];
+      for (var i = 0; i < count; i++) {
+        nodes.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          vx: (Math.random() - 0.5) * 0.22,
+          vy: (Math.random() - 0.5) * 0.22,
+          r: 1.6 + Math.random() * 2.6,
+          c: PAL[Math.random() * PAL.length | 0],
+          tw: Math.random() * Math.PI * 2 // twinkle phase
+        });
+      }
+      return true;
+    }
+    var LINK = 132; // node-to-node link distance
+    var MOUSE = 188; // cursor influence radius
 
-    var mx = 0,
-      my = 0;
-    window.addEventListener('pointermove', function (e) {
-      mx = e.clientX / window.innerWidth - 0.5;
-      my = e.clientY / window.innerHeight - 0.5;
-    }, {
+    function draw(t) {
+      if (!W || !H || !nodes.length) return;
+      ctx.clearRect(0, 0, W, H);
+
+      // update + integrate ripple forces
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        n.x += n.vx;
+        n.y += n.vy;
+        // gentle wrap
+        if (n.x < -20) n.x = W + 20;else if (n.x > W + 20) n.x = -20;
+        if (n.y < -20) n.y = H + 20;else if (n.y > H + 20) n.y = -20;
+
+        // cursor: soft attraction so the web gathers toward the pointer
+        if (pointer.active) {
+          var dx = pointer.x - n.x,
+            dy = pointer.y - n.y;
+          var d2 = dx * dx + dy * dy;
+          if (d2 < MOUSE * MOUSE) {
+            var d = Math.sqrt(d2) || 1;
+            var f = (1 - d / MOUSE) * 0.45;
+            n.vx += dx / d * f * 0.06;
+            n.vy += dy / d * f * 0.06;
+          }
+        }
+        // ripple push
+        for (var k = 0; k < ripples.length; k++) {
+          var rp = ripples[k];
+          var rdx = n.x - rp.x,
+            rdy = n.y - rp.y;
+          var rd = Math.sqrt(rdx * rdx + rdy * rdy) || 1;
+          var band = Math.abs(rd - rp.rad);
+          if (band < 46) {
+            var push = (1 - band / 46) * rp.power;
+            n.vx += rdx / rd * push;
+            n.vy += rdy / rd * push;
+          }
+        }
+        // friction + speed clamp
+        n.vx *= 0.985;
+        n.vy *= 0.985;
+        var sp = Math.hypot(n.vx, n.vy);
+        if (sp > 1.7) {
+          n.vx = n.vx / sp * 1.7;
+          n.vy = n.vy / sp * 1.7;
+        }
+      }
+
+      // links between nearby nodes
+      for (var a = 0; a < nodes.length; a++) {
+        var na = nodes[a];
+        for (var b = a + 1; b < nodes.length; b++) {
+          var nb = nodes[b];
+          var lx = na.x - nb.x,
+            ly = na.y - nb.y;
+          var ld = Math.sqrt(lx * lx + ly * ly);
+          if (ld < LINK) {
+            var al = (1 - ld / LINK) * 0.20;
+            ctx.strokeStyle = rgba('#367895', al);
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(na.x, na.y);
+            ctx.lineTo(nb.x, nb.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // cursor "lens": bright cherry links from pointer to nearby nodes
+      if (pointer.active) {
+        for (var c = 0; c < nodes.length; c++) {
+          var nc = nodes[c];
+          var mdx = pointer.x - nc.x,
+            mdy = pointer.y - nc.y;
+          var md = Math.sqrt(mdx * mdx + mdy * mdy);
+          if (md < MOUSE) {
+            var ma = (1 - md / MOUSE) * 0.55;
+            ctx.strokeStyle = rgba('#FB2832', ma);
+            ctx.lineWidth = 1.3;
+            ctx.beginPath();
+            ctx.moveTo(pointer.x, pointer.y);
+            ctx.lineTo(nc.x, nc.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // nodes (with subtle twinkle + glow near cursor)
+      for (var p = 0; p < nodes.length; p++) {
+        var nn = nodes[p];
+        var tw = 0.7 + Math.sin(t * 0.002 + nn.tw) * 0.3;
+        var near = 0;
+        if (pointer.active) {
+          var ex = pointer.x - nn.x,
+            ey = pointer.y - nn.y;
+          var ed = Math.sqrt(ex * ex + ey * ey);
+          if (ed < MOUSE) near = 1 - ed / MOUSE;
+        }
+        var rad = nn.r * (1 + near * 0.9);
+        if (near > 0.15) {
+          ctx.fillStyle = rgba(nn.c, 0.16 * near);
+          ctx.beginPath();
+          ctx.arc(nn.x, nn.y, rad * 3.4, 0, 6.2832);
+          ctx.fill();
+        }
+        ctx.fillStyle = rgba(nn.c, (0.5 + near * 0.5) * tw);
+        ctx.beginPath();
+        ctx.arc(nn.x, nn.y, rad, 0, 6.2832);
+        ctx.fill();
+      }
+
+      // ripple rings
+      for (var q = ripples.length - 1; q >= 0; q--) {
+        var r2 = ripples[q];
+        r2.rad += 7;
+        r2.power *= 0.94;
+        r2.alpha *= 0.95;
+        ctx.strokeStyle = rgba('#FB2832', r2.alpha);
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(r2.x, r2.y, r2.rad, 0, 6.2832);
+        ctx.stroke();
+        if (r2.rad > Math.max(W, H) || r2.alpha < 0.02) ripples.splice(q, 1);
+      }
+    }
+
+    // Build once layout exists; retry across frames until the canvas has real size.
+    var built = build();
+    if (built) draw(0); // static first frame (visible under reduced motion / no rAF)
+
+    function ensureBuilt() {
+      if (built) return;
+      if (build()) {
+        built = true;
+        draw(0);
+      }
+    }
+    // Repair paths: rAF (next frame), window load, and a ResizeObserver — covers
+    // first-paint-before-layout AND the reduced-motion path that has no render loop.
+    if (!built) {
+      requestAnimationFrame(ensureBuilt);
+      window.addEventListener('load', ensureBuilt);
+      setTimeout(ensureBuilt, 120);
+      setTimeout(ensureBuilt, 400);
+    }
+    if ('ResizeObserver' in window) {
+      var ro = new ResizeObserver(function () {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (build()) {
+          built = true;
+          draw(0);
+        }
+      });
+      ro.observe(canvas);
+    }
+    window.addEventListener('resize', function () {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (build()) {
+        built = true;
+        draw(0);
+      }
+    });
+
+    // Pointer interaction (always on — user-initiated)
+    function toLocal(e) {
+      var r = canvas.getBoundingClientRect();
+      pointer.x = e.clientX - r.left;
+      pointer.y = e.clientY - r.top;
+      pointer.active = true;
+    }
+    window.addEventListener('pointermove', toLocal, {
       passive: true
     });
+    window.addEventListener('pointerleave', function () {
+      pointer.active = false;
+      pointer.x = -9999;
+      pointer.y = -9999;
+    });
+    if (hero) hero.addEventListener('pointerdown', function (e) {
+      toLocal(e);
+      ripples.push({
+        x: pointer.x,
+        y: pointer.y,
+        rad: 6,
+        power: 0.9,
+        alpha: 0.5
+      });
+    });
+
+    // Continuous ambient animation — runs for everyone so the field is always alive.
     var visible = true;
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) {
         visible = es[0].isIntersecting;
       }).observe(canvas);
     }
-    var clock = new THREE.Clock();
-    berryLoop = function tick() {
+    heroFxLoop = function tick(ts) {
       requestAnimationFrame(tick);
       if (!visible || document.hidden) return;
-      var t = clock.getElapsedTime();
-      for (var i = 0; i < berries.length; i++) {
-        var b = berries[i];
-        b.position.y = b.userData.y0 + Math.sin(t * b.userData.sp + b.userData.ph) * 0.55;
-        b.rotation.y = t * 0.12;
-      }
-      group.rotation.y += (mx * 0.22 - group.rotation.y) * 0.045;
-      group.rotation.x += (-my * 0.14 - group.rotation.x) * 0.045;
-      renderer.render(scene, cam);
+      if (!built) ensureBuilt();
+      draw(ts || 0);
     };
-    berryLoop();
+    heroFxLoop(0);
+    window.__heroFx = {
+      nodes: function () {
+        return nodes.length;
+      },
+      sized: function () {
+        return W + 'x' + H + ' buf ' + canvas.width + 'x' + canvas.height;
+      }
+    };
   }
-  initBerries();
+  var heroFxLoop = null;
+  initHeroFx();
 
   /* ---------- Final-state fallback (no animation possible) ---------- */
   function staticFinalize() {
@@ -2396,37 +2558,38 @@ try { (() => {
   function startFull() {
     gsap.registerPlugin(ScrollTrigger);
 
-    // Hero entrance: masked line reveal
+    // Hero entrance: masked line reveal — uses the brand "emphasized" curve.
+    var EMPH = '0.16,1,0.3,1';
     var tl = gsap.timeline({
       defaults: {
-        ease: 'power3.out'
+        ease: 'cubic-bezier(' + EMPH + ')'
       }
     });
     tl.from('.hero__pill', {
-      y: 24,
-      opacity: 0,
-      duration: 0.7
-    }, 0.05).from('.hl__i', {
-      yPercent: 115,
-      duration: 1.0,
-      stagger: 0.12,
-      ease: 'power4.out'
-    }, 0.15).from('.hero__sub', {
-      y: 26,
-      opacity: 0,
-      duration: 0.8
-    }, 0.6).from('.hero__cta', {
-      y: 26,
-      opacity: 0,
-      duration: 0.8
-    }, 0.7).from('.hero__meta', {
-      y: 20,
-      opacity: 0,
-      duration: 0.8
-    }, 0.8).from('.hero__cue', {
+      y: 22,
       opacity: 0,
       duration: 0.6
-    }, 1.05);
+    }, 0.05).from('.hl__i', {
+      yPercent: 115,
+      duration: 1.1,
+      stagger: 0.1,
+      ease: 'cubic-bezier(' + EMPH + ')'
+    }, 0.18).from('.hero__sub', {
+      y: 22,
+      opacity: 0,
+      duration: 0.7
+    }, '-=0.55').from('.hero__cta', {
+      y: 22,
+      opacity: 0,
+      duration: 0.7
+    }, '-=0.5').from('.hero__meta', {
+      y: 18,
+      opacity: 0,
+      duration: 0.7
+    }, '-=0.5').from('.hero__fxhint', {
+      opacity: 0,
+      duration: 0.6
+    }, '-=0.4');
 
     // Cursor glow follows pointer in the hero (fine pointers)
     if (window.matchMedia('(pointer: fine)').matches) {
@@ -2450,22 +2613,10 @@ try { (() => {
       }
     }
 
-    // Hero blobs parallax out as you scroll away
-    [['.hero__blob--r', 26], ['.hero__blob--g', -20], ['.hero__blob--b', 36]].forEach(function (p) {
-      gsap.to(p[0], {
-        yPercent: p[1],
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.hero',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true
-        }
-      });
-    });
-    gsap.to('#berry-canvas', {
-      yPercent: 14,
-      opacity: 0.35,
+    // Hero constellation fades + drifts as you scroll away
+    gsap.to('#hero-fx', {
+      yPercent: 12,
+      opacity: 0.32,
       ease: 'none',
       scrollTrigger: {
         trigger: '.hero',
@@ -2525,7 +2676,7 @@ try { (() => {
       xPercent: 3,
       ease: 'none',
       scrollTrigger: {
-        trigger: '.type-stage',
+        trigger: '.bt--type',
         start: 'top bottom',
         end: 'bottom top',
         scrub: 1
@@ -2566,35 +2717,19 @@ try { (() => {
       });
     });
 
-    // Horizontal example gallery (desktop)
-    var mm = gsap.matchMedia();
-    mm.add('(min-width: 961px)', function () {
-      var track = document.querySelector('.ex-track');
-      if (!track) return;
-      var amt = function () {
-        return Math.max(0, track.scrollWidth - window.innerWidth);
-      };
-      var tween = gsap.to(track, {
-        x: function () {
-          return -amt();
-        },
-        ease: 'none',
+    // Example groups reveal as you scroll (decks / social / web)
+    gsap.utils.toArray('.ex-group').forEach(function (g) {
+      gsap.from(g.querySelectorAll('.ex-gh, .ex-row > *'), {
+        y: 28,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.08,
+        ease: 'power3.out',
         scrollTrigger: {
-          trigger: '#examples',
-          start: 'top top',
-          end: function () {
-            return '+=' + amt();
-          },
-          scrub: 1,
-          pin: true,
-          anticipatePin: 1,
-          invalidateOnRefresh: true
+          trigger: g,
+          start: 'top 80%'
         }
       });
-      return function () {
-        if (tween.scrollTrigger) tween.scrollTrigger.kill();
-        tween.kill();
-      };
     });
 
     // CTA band scales in

@@ -8,6 +8,14 @@ open **`design-system.html`**.
 ## The brand in one line
 Colaberry helps people **future-proof their careers in data & AI** — warm, inclusive, and proven since 2012.
 
+## Design principles
+Five beliefs that break ties when a decision is ambiguous:
+1. **Inclusive by default** — accessibility, plain language, and generous touch targets are requirements, not extras.
+2. **Warm, not loud** — soft shapes, gentle motion, friendly copy; confidence without hype.
+3. **Clarity over decoration** — we teach data, so content and numbers lead; ornament earns its place.
+4. **One system, many makers** — semantic tokens + reusable components let a marketer, a developer, and an AI agent produce the same brand.
+5. **Consistent & constant** — the cherry accent never changes; foreground inverts with the background.
+
 ---
 
 # Generating with Claude — how to prompt
@@ -136,11 +144,36 @@ each with `-white` / `-black` mono variants, plus a full `export/` set (favicons
 Always use **semantic tokens** (`--surface-page`, `--text-strong`, `--brand-accent`, `--border-default`)
 rather than raw ramp values. Dark mode: set `data-theme="dark"` on `<html>`.
 
+### Data visualization
+For charts, use the dedicated palette — **never** raw brand ramps for series:
+- **Categorical:** `--chart-1…8` in order (tuned for adjacent separation + color-blind safety).
+- **Sequential:** `--seq-1…6` (single-hue berry blue, low→high).
+- **Diverging:** `--div-neg-2 … --div-mid … --div-pos-2` (cherry ↔ leaf).
+Both adapt in dark mode (brighter series). See the Color section of `design-system.html`.
+
 ## Typography
 
 - **Roboto** — display (Bold) + body (Regular). H1 48 / H2 36 / H3 28 / H4 22 / body 18 / caption 14.
 - **Roboto Mono** — code, metrics, tabular data.
 - **Quicksand** — *logotype only*, never for UI.
+
+## Iconography
+The brand's standard icon set is **RemixIcon** (Apache-2.0, ~3,000 icons) — loaded automatically via
+`styles.css` (no script needed). Prefer the **`-line`** style to match the soft 2px brand look; use
+**`-fill`** for emphasis. Never use emoji.
+
+Always wrap an icon in the **`.cb-i`** primitive — it guarantees a centered 1em box with no baseline
+gap (color via `currentColor`, size via `font-size`):
+```html
+<span class="cb-i"><i class="ri-rocket-line"></i></span>
+```
+For a colored container, use **`.cb-icon-tile`** (resize with `--tile`) — never hand-roll
+`place-items`/sizing, which is how alignment mistakes creep in:
+```html
+<span class="cb-icon-tile" style="background:var(--red-500)"><span class="cb-i"><i class="ri-award-line"></i></span></span>
+```
+Both utilities live in the base layer, so correct icon alignment is automatic everywhere. SVG sets
+(e.g. Lucide) also work inside `.cb-i` if a project needs them. Browse icons at remixicon.com.
 
 ## Shape, space & motion
 - 4px spacing grid. Rounded radii: 4 / 8 / 12 / 16 / 24 / 32 / pill.
@@ -151,11 +184,25 @@ rather than raw ramp values. Dark mode: set `data-theme="dark"` on `<html>`.
 Motion is **functional, not decorative** — it confirms an action, guides the eye, or softens a change.
 Principles: **purposeful · quick (140–360ms) · gentle (ease-out) · accessible**.
 
-**Easing tokens** — `--ease-out` (default: enter, hover, expand) · `--ease-spring` (confirmations only:
-a check, a toggle) · `--ease-in-out` (things that move and return). Never `linear` or hard bounces.
+**Easing tokens** — `--ease-out` (default: enter, hover, expand) · `--ease-emphasized` (hero reveals,
+big moments) · `--ease-spring` (confirmations only: a check, a toggle) · `--ease-in` (exits — accelerate
+away) · `--ease-in-out` (things that move and return) · `--ease-standard` (Material-style neutral).
+Never `linear` or hard bounces.
 
-**Duration tokens** — `--dur-fast` 140ms (hovers, toggles) · `--dur-base` 220ms (most transitions) ·
-`--dur-slow` 360ms (entrances, overlays).
+**Duration tokens** — `--dur-instant` 90ms (tick, ripple) · `--dur-fast` 140ms (hovers, toggles) ·
+`--dur-base` 220ms (most transitions) · `--dur-slow` 360ms (entrances, overlays) · `--dur-slower` 560ms
+(hero choreography). Duration scales with travel distance.
+
+**Choreography tokens** — `--motion-rise` 14px / `--motion-rise-lg` 28px (fade-up travel) ·
+`--stagger` 70ms / `--stagger-tight` 45ms (delay between sequenced items).
+
+**Motion recipes** (reusable patterns — see the live Motion section):
+- **Enter** — fade & rise: opacity 0→1 + translateY `--motion-rise`→0, `--dur-slow`, ease-out.
+- **Sequence** — stagger children `--stagger` apart (lists, grids, hero lines).
+- **Overlay** — scrim fades + panel scales 0.96→1, `--dur-slow`, emphasized.
+- **Confirm** — spring pop: scale 0.6→1 with `--ease-spring` (checkmarks, toggles only).
+- **Loading** — shimmer sweep (~1.4s loop) — the one allowed continuous motion.
+- **Exit** — fade & fall: opacity 1→0 + slight translateY, `--dur-fast`, ease-in.
 
 **Standard interactions**
 

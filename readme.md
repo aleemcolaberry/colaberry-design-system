@@ -1,145 +1,262 @@
 # Colaberry Design System
 
-A complete brand + design system for **Colaberry — the School of Data Science & Analytics**.
-This project is consumed by an automated compiler: link `styles.css` for tokens + fonts,
-and load `_ds_bundle.js` for the React components.
+**Make the best UI the easiest UI for an agent to generate.**
 
-> **Open `design-system.html`** for the living style guide (logo, theme, color, type,
-> spacing, components, accessibility audit, logo rules, assets, hand-off checklist).
+A working design system that humans, developers, and AI coding agents can all read from — built
+end-to-end for **Colaberry, the School of Data Science & Analytics**. Not a static style guide, but a
+running, branded system where every token, color, and component in the docs is the same code that
+ships to production.
 
----
+[Live landing](index.html) · [Living docs](design-system.html) · [Brand guide](BRAND.md) · [Implement](IMPLEMENTATION.md) · [Deploy](DEPLOY.md)
 
-## 1 · Company context
-
-Colaberry is a Texas Workforce Commission–approved bootcamp founded in **2012** (originally to
-help **veterans** move into tech). It runs intensive, project-based programs in **Data Analytics**
-and **Data Science**, online and on campus in **Plano, TX** and **Boston, MA**. The brand is built
-on **inclusivity, tenacity, and career transformation** — it has helped 5,000+ people change careers,
-serving learners in 49 countries.
-
-**Products represented in this system**
-- **Marketing website** (`training.colaberry.com` / `colaberry.com`) — the surface recreated as a UI kit here.
-- Adjacent surfaces (LMS, community/events) are out of scope for v1 but share these foundations.
-
-### Sources used to build this system
-- `uploads/Colaberry School Style Guide 1.png` — the official one-page style guide (logos, primary/secondary colors, Roboto type scale). **Primary source of truth.**
-- `uploads/logo_colaberry_main.png` — full horizontal logo (raster).
-- `uploads/Clip path group.png` — the isolated cherry mark (raster).
-- Public site copy from `training.colaberry.com` and `colaberry.com` (voice & messaging reference).
-
-> The provided logos were **raster PNGs**. The mark has been **rebuilt as crisp vector SVG**
-> (`assets/logo/`) so it scales to any size and exports cleanly. See **Caveats** at the bottom.
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
+![CSS Variables](https://img.shields.io/badge/CSS-Custom_Properties-1572B6?logo=css3&logoColor=white)
+![React 18](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![GSAP](https://img.shields.io/badge/GSAP-ScrollTrigger-88CE02?logo=greensock&logoColor=black)
+![Three.js](https://img.shields.io/badge/Three.js-WebGL-000000?logo=three.js&logoColor=white)
+![WCAG 2.2](https://img.shields.io/badge/WCAG-2.2_audited-77BB4A)
+![Built with Claude](https://img.shields.io/badge/Built_with-Claude-D97757)
+![License: MIT](https://img.shields.io/badge/License-MIT-FB2832)
 
 ---
 
-## 2 · Content fundamentals (voice & tone)
+## What this is
 
-Colaberry's voice is **warm, encouraging, and human** — a mentor who believes in you, balanced
-with the **credibility** of real career outcomes. The system's product/web copy is **emoji-free**
-(per brand decision); emoji appear only on social channels and are *not* part of this system.
+This repo turns the Colaberry brand into an **executable UI language**.
 
-| Trait | How it shows up |
+A designer owns the source of truth (brand, logo, voice); a developer imports one stylesheet and a
+component bundle; an AI agent reads the same files through a documented skill and generates UI that
+snaps to the system on the first try. The docs site you see is built from the very tokens and
+components it documents — change a token, every surface updates.
+
+It walks the full pipeline end-to-end:
+
+```
+Brand style guide + logo  →  Claude  →  vector logo + token foundation
+                                      →  20 React components + living docs
+                                      →  GSAP / Three.js landing  →  static host
+```
+
+---
+
+## How it was built (the AI-driven workflow)
+
+Strategy, brand direction, and every design decision were **owned and directed by the designer**;
+**Claude (Anthropic)** ran as the executing agent for each step.
+
+| # | Step | What happened |
+|---|---|---|
+| 1 | **Source brand** | Colaberry School style guide + logo PNGs (cherry mark, wordmark) |
+| 2 | **Rebuilt the mark** | Traced the raster logo into clean art + a full favicon / app-icon / OG export set |
+| 3 | **Token foundation** | palette → neutral → semantic → typography → spacing → radius → motion → data-viz → breakpoints (245 tokens, light + dark) |
+| 4 | **Real components** | 20 React primitives wired to those tokens, each with `.d.ts` types + usage prompt |
+| 5 | **Applied the brand** | Cherry `#FB2832` · Leaf `#77BB4A` · Berry `#367895` · Roboto + Roboto Mono + Quicksand |
+| 6 | **Living docs + landing** | Scroll-spy docs site, WCAG audit, and an awwwards-style GSAP + Three.js landing page |
+| 7 | **Shipped** | MIT license, GitHub Pages workflow, hand-off + prompting guides |
+
+---
+
+## The three-layer architecture
+
+**1 · Design layer (source of truth)**
+`BRAND.md` + `assets/` (logo lockups, marks, favicons, OG cards, fonts). Where the designer edits;
+token names map 1:1 to CSS variables.
+
+**2 · Code layer (developer-consumable)**
+- `styles.css` — single entry point; `@import`s the token + font layers.
+- `tokens/colors.css` — Cherry / Leaf / Berry 10-step ramps + neutrals + semantic aliases + **data-viz palette** + dark theme.
+- `tokens/typography.css` — Roboto / Roboto Mono / Quicksand ramps, weights, line-heights.
+- `tokens/spacing.css` — 4px grid, radius, shadow, motion, **breakpoints + 12-col grid**.
+- `tokens.json` — all 245 tokens (+ dark overrides) for Style Dictionary / Figma Tokens / Tailwind.
+- `components/core/*` — 20 primitives (`.jsx` + `.d.ts` + usage prompt + live card), bundled to `_ds_bundle.js`.
+
+**3 · Agent layer (LLM-consumable)**
+`SKILL.md` + the living docs + `IMPLEMENTATION.md` + the built-in prompt templates. What an AI agent
+reads to generate on-brand UI — start any request with *"Using the Colaberry design system, …"*.
+
+---
+
+## What's inside
+
+- **245 design tokens** — light + dark, every value a semantic CSS variable; exported as `tokens.json` for tooling.
+- **Data-visualization palette** — categorical (8) + sequential + diverging chart scales, color-blind safe, theme-aware.
+- **Design principles**, responsive **breakpoints + 12-col grid**, and accessibility guidance beyond contrast (keyboard, focus, touch, semantics).
+- **20 accessible components** — Accordion, Avatar, Badge, Breadcrumb, Button, Card, Carousel,
+  Checkbox, Dialog, Drawer, Input, Pagination, Popover, Progress, Skeleton, Switch, Table, Textarea,
+  Toast, Tooltip.
+- **Full logo system** — color / mono-white / mono-black marks + lockups, app-icon tile, `favicon.ico`,
+  apple-icon, 192/512 icons, square + OG / GitHub social cards.
+- **A marketing-website UI kit** — Home · Program · Enroll, composed only from the components.
+- **WCAG 2.2 contrast audit**, logo do/don't rules, and **hand-off + prompting guides** for marketing,
+  designers, and developers.
+
+---
+
+## Repo structure
+
+```
+index.html              Awwwards-style landing (GSAP + Three.js)
+design-system.html      Living docs — tokens, live components, a11y audit, logo rules, hand-off
+styles.css              Global entry point (@imports only)
+landing.css / landing.js  Landing-page styles + motion engine
+
+tokens/
+├── colors.css            Cherry / Leaf / Berry ramps + neutrals + semantic + data-viz + dark theme
+├── typography.css        Roboto + Roboto Mono + Quicksand ramps
+├── spacing.css           4px grid · radius · shadow · motion · breakpoints · layout grid
+├── fonts.css             @font-face / font loading
+└── base.css              Element defaults built on the tokens
+
+components/core/         20 primitives — <Name>.jsx + .d.ts + .prompt.md + card HTML
+guidelines/cards/        Foundation specimen cards (color, type, spacing, brand)
+templates/               Fork-ready starting points, grouped by use-case:
+                         Web      — Web Page
+                         Social   — Social Post
+                         Deck     — Deck Slide
+                         Print    — Brochure · One-Pager · Comparison Sheet · Certificate
+                         Sales    — Case Study · Proposal/Quote · Business Card
+                         Email    — Email Newsletter
+                         Event    — Event Poster · Standee
+ui_kits/marketing-website/  Home · Program · Enroll click-through
+
+assets/
+├── logo/                 Marks, lockups, mono variants + export/ (favicons, app icons, OG)
+├── fonts/                Font licenses (Apache-2.0 / OFL-1.1)
+└── avatars/              Sample portraits
+
+BRAND.md                Brand rules, voice, color, type, motion, accessibility, prompting
+IMPLEMENTATION.md       Developer install guide (HTML · React / Vite / Next)
+DEPLOY.md               Push & host (GitHub Pages · Netlify · Vercel · Cloudflare)
+SKILL.md                Agent-Skill wrapper for Claude / Claude Code
+_ds_bundle.js           Generated UMD bundle of all components
+```
+
+---
+
+## Running locally
+
+Any static server works — there's **no build step**.
+
+```bash
+git clone https://github.com/<your-account>/colaberry-design-system.git
+cd colaberry-design-system
+npm start            # → http://localhost:3000   (alias for: npx serve .)
+```
+
+### Routes
+
+| Route | What you'll see |
 |---|---|
-| **Person** | Speaks to **"you"**, about **"we"** / **"our community"**. Inclusive and direct. |
-| **Tone** | Aspirational but grounded — "Future-proof your career," not hype. Mentions tenacity, support, real people. |
-| **Casing** | Sentence case for almost everything (headings, buttons). Title Case only for proper program names ("Data Analytics Bootcamp"). |
-| **Numbers** | Lead with concrete proof: *5,000+ careers changed*, *since 2012*, *49 countries*, *12 weeks to job-ready*. |
-| **CTAs** | Action-first and friendly: **"Apply now"**, **"Enroll today"**, **"Book a call"**, **"Download catalog"**. |
-| **Inclusivity** | Always reinforce "no degree / no tests required," scholarships, veterans support. |
-
-**Voice examples (real brand language):**
-- "Future-proof your career and thrive in the era of AI."
-- "Built on principles of inclusivity and empathy."
-- "We build amazing, local, diverse, and job-ready talent."
-- "Colaberry is a seed. You decide how far it grows." (student testimonial energy)
-
-**Avoid:** jargon-heavy or cold corporate tone, exclamation-stacking in product copy, emoji in product/web UI.
+| `index.html` | Landing — animated hero, color, type, components, examples, get-started |
+| `design-system.html` | The full living system (scroll-spy nav + light/dark toggle) |
+| `design-system.html#colors` | Color ramps + semantic tokens (click to copy) |
+| `design-system.html#components` | All 20 components, live & interactive |
+| `design-system.html#a11y` | WCAG 2.2 contrast audit |
+| `design-system.html#handoff` | Hand-off + prompting guides |
+| `ui_kits/marketing-website/index.html` | Marketing site recreation (Home · Program · Enroll) |
 
 ---
 
-## 3 · Visual foundations
+## Using it in a project
 
-The look is **friendly, rounded, and confident** — fruit-fresh, not techy-dark.
+```html
+<link rel="stylesheet" href="styles.css">      <!-- tokens + fonts -->
+<script src="_ds_bundle.js"></script>           <!-- components on window.ColaberryDesignSystem_098454 -->
+```
 
-- **Color.** Three brand hues over a clean neutral ramp:
-  **Cherry Red `#FB2832`** (primary / accent — the constant), **Leaf Green `#77BB4A`** (growth / secondary),
-  **Berry Blue `#367895`** (trust / links / the wordmark). Neutrals run white → `#D8D8D8` → `#4A4A4A` → black.
-  Cherry and leaf are **accent / large-text** colors — body text uses red-600+, green-700+, or dark-on-tint (see the Accessibility audit).
-- **Type.** **Roboto** for display + body (Bold headings, Regular body), **Roboto Mono** for code & data figures,
-  **Quicksand** reserved for the *olaberry* logotype only. Scale anchors to the style guide: H1 48 / H2 36 / H3 28 / body 18.
-- **Shape language.** **Rounded and soft** to echo the round cherries: pill buttons & badges, 12–32px card radii,
-  4px spacing grid.
-- **Backgrounds.** Mostly **white / very light neutral**. Accent moments use **solid cherry-red bands** or
-  subtle hue tints (`--surface-*-subtle`). No heavy gradients except the brand-owned green→blue **wordmark gradient**
-  and gentle hero/photo gradient placeholders. No textures or patterns.
-- **Imagery.** Warm, real photography of students/instructors collaborating (placeholders in the UI kit are
-  labeled gradient blocks — swap in real photos). Imagery should feel bright and human, not stocky or cold.
-- **Elevation.** Soft, low-spread neutral shadows (`--shadow-sm…xl`). Primary CTAs and featured cards may use the
-  **cherry-tinted lift** (`--shadow-brand`).
-- **Borders / cards.** 1px subtle neutral borders; cards are rounded (`--radius-xl`) with a soft shadow, optional
-  colored **top accent** (red/green/blue). Avoid the "rounded card + single colored left-border" trope.
-- **Motion.** Gentle and quick — `--ease-out` (220ms) for most, a subtle `--ease-spring` for checkmarks/affirmations.
-  No infinite/decorative loops.
-- **States.** Hover = darker fill (red-500→600) or a soft sunken background for ghost/outline; **press** = one step darker + 1px nudge down.
-  Focus = a 3px berry-blue focus ring (`--focus-ring`).
-- **Transparency / blur.** Used sparingly — the sticky site header uses a translucent blur; photo tags use a small dark blur chip.
+Reference **semantic tokens** (`var(--brand-accent)`, `var(--surface-page)`, `var(--text-strong)`),
+never raw hex. Set `data-theme="dark"` on `<html>` for dark mode — the cherry accent stays constant.
+Full steps (plain HTML, React/Vite/Next): [`IMPLEMENTATION.md`](IMPLEMENTATION.md).
 
 ---
 
-## 4 · Iconography
+## Brand foundations (at a glance)
 
-Colaberry has **no proprietary icon set** in the provided materials. The system standardizes on
-**[Lucide](https://lucide.dev)** (ISC license) — a friendly, open-source **2px-stroke** line set whose
-rounded joints match the brand's soft shape language.
+| | |
+|---|---|
+| **Cherry Red** `#FB2832` | Primary action / the constant accent |
+| **Leaf Green** `#77BB4A` | Growth / secondary |
+| **Berry Blue** `#367895` | Trust / links / the wordmark |
+| **Type** | Roboto (display + body) · Roboto Mono (data) · Quicksand (logotype only) |
+| **Shape** | Rounded & friendly — pill buttons, 12–32px card radii, 4px grid |
+| **Voice** | Warm, inclusive, emoji-free; speak to "you"; lead with proof |
 
-- **Where:** the living style-guide page and the marketing UI kit load Lucide from CDN
-  (`unpkg.com/lucide`). In React, icons render through a small **React-safe wrapper** (`I` in
-  `ui_kits/marketing-website/parts.jsx`) so Lucide's DOM swap never fights React reconciliation.
-- **Style:** line (not filled), `stroke-width: 2`, sized in `em` and colored via `currentColor`.
-- **Emoji:** **not used** anywhere in this system.
-- **The one custom mark** is the **cherry logo** (`assets/logo/`), hand-rebuilt as vector — never redraw it;
-  always reference the SVG files.
-
-> **Substitution flag:** Lucide is a *substitution* for an absent brand icon set. If Colaberry adopts a
-> bespoke icon library, swap the CDN link and update this section.
+Full brand rules, motion, and accessibility live in [`BRAND.md`](BRAND.md).
 
 ---
 
-## 5 · Index / manifest
+## Deploy
 
-**Root**
-- `index.html` — the landing page (GSAP + Three.js showcase; start here for a tour).
-- `styles.css` — global entry point (only `@import`s). Link this.
-- `design-system.html` — the living style guide (start here).
-- `readme.md` — this file. · `BRAND.md` — brand guide. · `IMPLEMENTATION.md` — developer install/implementation guide. · `SKILL.md` — Agent-Skill wrapper.
+Push to GitHub and enable Pages — a workflow is included at `.github/workflows/deploy.yml`:
 
-**`tokens/`** — `colors.css`, `typography.css`, `spacing.css`, `fonts.css`, `base.css`
+```bash
+git init && git add . && git commit -m "Colaberry Design System v1.0"
+git branch -M main
+git remote add origin https://github.com/<your-account>/colaberry-design-system.git
+git push -u origin main
+```
 
-**`assets/logo/`** — `colaberry-mark.png` (+`-white`,`-black`), `colaberry-horizontal.png` (+`-white`,`-black`),
-`colaberry-app-icon.png`, and **`export/`**: `favicon.ico` (16/32/48), `favicon-16/32/48.png`,
-`apple-icon-180.png`, `icon-192.png`, `icon-512.png`, `square-400/600.png`, `og-1200x630.png`, `github-1280x640.png`.
-The color mark & lockup are the brand's **original artwork** (transparent PNG); the mono variants are
-silhouettes traced from that art.
-
-**`components/core/`** — 20 React primitives (`.jsx` + `.d.ts` + card HTML), used via
-`window.ColaberryDesignSystem_098454`:
-**Button, Badge, Card, Input, Textarea, Checkbox, Switch, Avatar, Accordion, Breadcrumb, Pagination,
-Tooltip, Popover, Progress, Skeleton, Toast, Table, Dialog, Drawer, Carousel.**
-All are token-driven and animated per the Motion guidelines (ease-out, brand durations, reduced-motion safe).
-
-**`guidelines/cards/`** — foundation specimen cards for the Design System tab (Colors, Type, Spacing, Brand).
-
-**`ui_kits/marketing-website/`** — interactive recreation of the marketing site:
-`index.html` (Home · Program · Enroll click-through), `parts.jsx`, `home.jsx`, `program-enroll.jsx`, `site.css`, `README.md`.
+Then **Settings → Pages → Source: GitHub Actions**. Works equally on Netlify, Vercel, or Cloudflare
+Pages with no build step. Full guide: [`DEPLOY.md`](DEPLOY.md).
 
 ---
 
-## Caveats / things to confirm
-- **Fonts are loaded from Google Fonts CDN**, not self-hosted. Roboto & Roboto Mono are Apache-2.0; Quicksand is OFL-1.1
-  (`assets/fonts/LICENSES.md`). For a fully offline/self-hosted bundle, drop the `.woff2` files into `assets/fonts/`
-  and replace the `@import` in `tokens/fonts.css` with local `@font-face` rules. **I can do this if you upload the binaries.**
-- **The logo is the brand's original artwork** (the transparent PNGs you provided), used directly for the color
-  mark & lockup; mono white/black variants are silhouettes traced from it. If you have a true **vector** (AI/SVG)
-  of the mark, share it and I'll swap in the scalable version.
-- **Quicksand** is my closest open-source match to the custom *olaberry* logotype. Confirm or provide the real logotype font.
-- UI-kit imagery uses **labeled gradient placeholders** — provide real student/instructor photos to finalize.
+## What's next — the 30-60-90 roadmap
+
+**30 days · Foundation** ✅ *shipped in this repo*
+- ✅ Token foundation (palette + neutral + semantic + type + space + motion), light + dark.
+- ✅ Vector logo system + full favicon / app-icon / OG export set.
+- ✅ 20 accessible components with `.d.ts` types and usage prompts.
+- ✅ Living docs, WCAG 2.2 audit, awwwards-style landing, hand-off + prompting guides.
+
+**60 days · Build**
+- Add Storybook for component-by-component browsing.
+- Extract `tokens/` + `components/` into a publishable `@colaberry/design-system` npm package.
+- **LLM component manifest** — machine-readable JSON of every prop, state, and import path.
+- Self-host fonts; add a second UI kit (the LMS / course dashboard).
+
+**90 days · Integrate & govern**
+- **MCP server** exposing the manifest so any Claude / agent session can pull the system in-IDE.
+- Quality gates: token lint, axe for a11y, visual-regression, dependency scanning.
+- Contribution workflow — RFC → PR → designer signoff → release.
+- Pilot integration with a first Colaberry product app.
+
+---
+
+## Quality gates (five-gate model)
+
+| Gate | Tool | Catches |
+|---|---|---|
+| Token lint | Style Dictionary / Tokens Studio | Hardcoded hex / spacing values |
+| A11y | axe + Playwright | Contrast, focus, semantic labels |
+| Visual regression | Chromatic / Percy | UI drift across components |
+| Security | SAST + dependency scan | Unsafe inputs, vulnerable deps |
+| Designer signoff | PR review | Pattern fit, UX intent |
+
+---
+
+## License
+
+| What | License |
+|---|---|
+| Source code in this repo | **MIT** — see [`LICENSE`](LICENSE) |
+| Roboto + Roboto Mono fonts | Apache License 2.0 |
+| Quicksand font | SIL Open Font License 1.1 |
+| Colaberry logo & brand assets | © Colaberry, Inc. — use outside Colaberry requires permission |
+
+---
+
+## Credits
+
+**Designed & directed by Mohammad Abdul Aleem** — AI/UX Designer & Analyst · 12+ years in UI/UX,
+product strategy, and design-to-code workflows.
+[behance.net/uxaleem](https://behance.net/uxaleem) · Hyderabad, India · He/Him
+
+Brand, design direction, and review owned by the designer; code execution via **Claude (Anthropic)**
+as the executing agent — built as a working demonstration that the canvas is becoming executable:
+
+```
+Brand + voice  →  Claude  →  CSS tokens + React components  →  living docs + landing  →  static host
+```
+
+> *Designers aren't cooked. They're cooking.*

@@ -77,3 +77,40 @@ code, kbd, samp, pre {
 
 /* Flex/grid children can shrink so their text wraps instead of overflowing. */
 .cb-min0 { min-width: 0; }
+
+/* ----------------------------------------------------------------
+   ICONS — canonical, always-centered icon primitive.
+   Standard set: RemixIcon (webfont). Use:
+     <span class="cb-i"><i class="ri-rocket-line"></i></span>
+   The .cb-i box guarantees a centered 1em glyph with no baseline gap;
+   size via font-size on .cb-i, color via currentColor. SVG icon sets
+   (e.g. Lucide <i data-lucide>) are also supported by the same wrapper.
+   ---------------------------------------------------------------- */
+.cb-i {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1em; height: 1em; line-height: 0; flex: none; vertical-align: middle;
+}
+.cb-i svg, .cb-i img {
+  display: block; width: 1em; height: 1em;
+  stroke-width: 2; /* matches the brand's soft line style for SVG sets */
+}
+.cb-i [class^="ri-"], .cb-i [class*=" ri-"] {
+  display: block; font-size: 1em; line-height: 1;
+}
+
+/* Icon tile — a colored square/round container with a centered icon.
+   <span class="cb-icon-tile"><span class="cb-i">…</span></span>
+   Center the GLYPH via grid, and the .cb-i 1em box makes it pixel-perfect.
+   Set --tile to resize, font-size controls the glyph. */
+.cb-icon-tile {
+  display: grid; place-items: center; flex: none;
+  width: var(--tile, 44px); height: var(--tile, 44px);
+  border-radius: var(--radius-md); color: #fff;
+  font-size: calc(var(--tile, 44px) * 0.48); line-height: 0;
+}
+.cb-icon-tile.cb-icon-tile--round { border-radius: 50%; }
+
+/* When an icon sits inline before text in a flex row, this keeps it
+   optically aligned with the FIRST line of text rather than centered
+   on the whole block. */
+.cb-i--lead { align-self: flex-start; margin-top: 0.12em; }

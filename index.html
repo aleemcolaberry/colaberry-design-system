@@ -27,11 +27,8 @@
 
 <!-- ============ HERO ============ -->
 <header class="hero">
-  <canvas id="berry-canvas" aria-hidden="true"></canvas>
+  <canvas id="hero-fx" aria-hidden="true"></canvas>
   <div class="hero__glow" id="heroGlow" aria-hidden="true"></div>
-  <div class="hero__blob hero__blob--r" aria-hidden="true"></div>
-  <div class="hero__blob hero__blob--g" aria-hidden="true"></div>
-  <div class="hero__blob hero__blob--b" aria-hidden="true"></div>
 
   <div class="hero__in">
     <span class="hero__pill"><span class="dot"></span>Colaberry Design System · v1.0</span>
@@ -47,12 +44,12 @@
     </div>
     <div class="hero__meta">
       <span><b>20</b> components</span>
-      <span><b>201</b> tokens</span>
+      <span><b>245</b> tokens</span>
       <span><b>WCAG 2.2</b> audited</span>
       <span><b>Light &amp; dark</b> themes</span>
     </div>
   </div>
-  <div class="hero__cue" aria-hidden="true"></div>
+  <span class="hero__fxhint" aria-hidden="true">Move &amp; click the field</span>
 </header>
 
 <!-- ============ MARQUEE ============ -->
@@ -63,46 +60,73 @@
   </div>
 </div>
 
-<!-- ============ STATS ============ -->
-<section class="sec">
-  <div class="wrap">
-    <div class="stats" data-reveal-group>
-      <div class="stat"><div class="stat__n" data-count="3">0</div><div class="stat__l">Brand hues — cherry, leaf, berry</div></div>
-      <div class="stat"><div class="stat__n" data-count="20">0</div><div class="stat__l">Accessible React components</div></div>
-      <div class="stat"><div class="stat__n" data-count="201">0</div><div class="stat__l">Design tokens, light &amp; dark</div></div>
-      <div class="stat"><div class="stat__n">2.2</div><div class="stat__l">WCAG-audited contrast</div></div>
-    </div>
+<!-- ============ MASTER BENTO ============ -->
+<section class="bento-sec" id="overview">
+  <div class="bento-head" data-reveal>
+    <p class="kicker"><span class="idx">01</span>The system at a glance</p>
+    <h2 class="h2">One language.<br>Many surfaces.</h2>
   </div>
-</section>
+  <div class="bento" data-reveal-group>
 
-<!-- ============ COLOR ============ -->
-<section class="sec" id="colors">
-  <div class="wrap">
-    <div data-reveal>
-      <p class="kicker"><span class="idx">01</span>Color</p>
-      <h2 class="h2">Three hues.<br>One voice.</h2>
-      <p class="lead">Cherry red leads the action, leaf green signals growth, berry blue builds trust — each expanded into a 10-step ramp over a clean neutral base.</p>
+    <!-- Color -->
+    <div class="bt bt--color c4 r3" id="colors">
+      <p class="bt__k">Color</p>
+      <h3 class="bt__h">Three hues, one voice.</h3>
+      <div id="ramps"></div>
+      <p class="lr-hint">Click any swatch to copy its hex.</p>
     </div>
-    <div id="ramps"></div>
-    <p class="lr-hint">Click any swatch to copy its hex. Full semantic tokens live in the <a href="design-system.html#color">docs</a>.</p>
-  </div>
-</section>
 
-<!-- ============ TYPE ============ -->
-<section class="sec" id="type" style="padding-top: 0;">
-  <div class="wrap">
-    <div data-reveal>
-      <p class="kicker"><span class="idx">02</span>Typography</p>
-      <h2 class="h2">Roboto carries the voice.</h2>
-      <p class="lead">Bold headlines, generous body copy, mono for data — and Quicksand reserved for the logotype alone.</p>
+    <!-- Type -->
+    <div class="bt bt--type c2 r3" id="type">
+      <div>
+        <p class="bt__k">Typography</p>
+        <div class="type-aa" aria-hidden="true">Aa<span class="g">.</span></div>
+      </div>
+      <div>
+        <div class="type-row"><span class="m">Black · 900</span><span class="s" style="font-weight:900;font-size:clamp(18px,2vw,26px)">Future-proof</span></div>
+        <div class="type-row"><span class="m">Regular</span><span class="s" style="font-family:var(--font-body);font-weight:400;font-size:15px;color:var(--text-body)">Roboto carries the voice.</span></div>
+        <div class="type-row"><span class="m">Mono</span><span class="s" style="font-family:var(--font-mono);font-weight:500;font-size:14px;color:var(--blue-600)">COUNT(*)</span></div>
+      </div>
     </div>
-    <div class="type-stage" data-reveal style="margin-top: 38px;">
-      <div class="type-aa" aria-hidden="true">Aa <span class="g">Bb</span> Cc</div>
-      <div class="type-row"><span class="m">Black · 900</span><span class="s" style="font-weight:900;font-size:clamp(22px,3.4vw,40px)">Future-proof your career</span></div>
-      <div class="type-row"><span class="m">Bold · 700</span><span class="s" style="font-weight:700;font-size:clamp(20px,3vw,34px)">Learn data, with people</span></div>
-      <div class="type-row"><span class="m">Regular · 400</span><span class="s" style="font-family:var(--font-body);font-weight:400;font-size:clamp(16px,2.2vw,22px);color:var(--text-body)">Supported by mentors at every step of the journey.</span></div>
-      <div class="type-row"><span class="m">Mono · 500</span><span class="s" style="font-family:var(--font-mono);font-weight:500;font-size:clamp(14px,2vw,19px);color:var(--blue-600)">SELECT cohort, COUNT(*) FROM outcomes;</span></div>
+
+    <!-- Stats -->
+    <div class="bt bt--stat c2 r1"><div class="bt__n" data-count="20">0</div><div class="bt__nl">Accessible components</div></div>
+    <div class="bt bt--stat bt--b c2 r1"><div class="bt__n" data-count="245">0</div><div class="bt__nl">Design tokens · light &amp; dark</div></div>
+    <div class="bt bt--stat bt--g c2 r1"><div class="bt__n">2.2</div><div class="bt__nl">WCAG-audited contrast</div></div>
+
+    <!-- Dark mode showcase -->
+    <div class="bt bt--dark c3 r2" data-theme="dark">
+      <p class="bt__k">Theme</p>
+      <h3 class="bt__h" style="font-size:clamp(20px,2.2vw,28px)">Dark mode, free.</h3>
+      <p class="bt__p">Set <code style="font-family:var(--font-mono);font-size:.9em;color:var(--green-400)">data-theme="dark"</code> — the cherry accent stays constant.</p>
+      <div class="mini">
+        <div class="mini-card"><b>Data Analytics</b><span>12 weeks · Enrolling</span></div>
+        <div class="mini-row">
+          <button class="r-btn">Apply now</button>
+          <span class="r-badge r-badge--g"><span class="d"></span>Open</span>
+        </div>
+      </div>
     </div>
+
+    <!-- Data-viz -->
+    <div class="bt bt--viz c3 r2">
+      <p class="bt__k">Data visualization</p>
+      <h3 class="bt__h" style="font-size:clamp(20px,2.2vw,28px)">Charts, on brand.</h3>
+      <div class="viz-bars" aria-hidden="true">
+        <i style="height:64%;background:var(--chart-1)"></i>
+        <i style="height:92%;background:var(--chart-2)"></i>
+        <i style="height:48%;background:var(--chart-3)"></i>
+        <i style="height:76%;background:var(--chart-4)"></i>
+        <i style="height:58%;background:var(--chart-5)"></i>
+        <i style="height:84%;background:var(--chart-6)"></i>
+        <i style="height:40%;background:var(--chart-7)"></i>
+      </div>
+      <div class="viz-legend">
+        <span><i style="background:var(--chart-1)"></i>Categorical</span>
+        <span><i style="background:var(--chart-3)"></i>Color-blind safe</span>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -110,17 +134,18 @@
 <section class="sec" id="components" style="background: var(--surface-subtle);">
   <div class="wrap">
     <div data-reveal>
-      <p class="kicker"><span class="idx">03</span>Components</p>
+      <p class="kicker"><span class="idx">02</span>Components</p>
       <h2 class="h2">Twenty primitives,<br>token-driven.</h2>
       <p class="lead">Every component reads the same tokens, animates on the same curves, and ships with accessibility built in.</p>
     </div>
-    <div class="cmp-grid" data-reveal-group style="margin-top: 40px;">
-      <div class="cmp-card">
+  </div>
+  <div class="cmp-bento" data-reveal-group>
+      <div class="cmp-card c2">
         <h3>Buttons</h3>
         <div class="row"><button class="r-btn">Apply now</button><button class="r-btn r-btn--green">Enroll</button></div>
         <div class="row"><button class="r-btn r-btn--blue">Book a call</button><button class="r-btn r-btn--ghost">Maybe later</button></div>
       </div>
-      <div class="cmp-card">
+      <div class="cmp-card c2">
         <h3>Badges &amp; Avatars</h3>
         <div class="row"><span class="r-badge r-badge--g"><span class="d"></span>Enrolling</span><span class="r-badge r-badge--b">Data Science</span><span class="r-badge r-badge--r">New</span></div>
         <div class="row" style="margin-top:16px">
@@ -133,7 +158,7 @@
           <span style="font-size:13px;color:var(--text-muted)">5,000+ careers changed</span>
         </div>
       </div>
-      <div class="cmp-card">
+      <div class="cmp-card c2">
         <h3>Forms</h3>
         <label class="r-label" for="r-email">Email</label>
         <input class="r-input" id="r-email" type="email" placeholder="ada@email.com">
@@ -142,7 +167,18 @@
           <span style="font-size:13.5px;color:var(--text-body)">Email me about new cohorts</span>
         </div>
       </div>
-      <div class="cmp-card">
+      <div class="cmp-card c4">
+        <h3>Data</h3>
+        <table class="r-table">
+          <thead><tr><th>Cohort</th><th>Starts</th><th>Weeks</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Data Analytics</td><td>Apr 8</td><td>12</td><td><span class="r-badge r-badge--g"><span class="d"></span>Open</span></td></tr>
+            <tr><td>Data Science</td><td>May 6</td><td>24</td><td><span class="r-badge r-badge--g"><span class="d"></span>Open</span></td></tr>
+            <tr><td>Intro Seminar</td><td>Mar 18</td><td>2</td><td><span class="r-badge r-badge--b">Waitlist</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cmp-card c2">
         <h3>Progress &amp; Skeleton</h3>
         <div class="stack">
           <div><div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--text-muted);margin-bottom:6px"><span>Course progress</span><b style="color:var(--text-strong)">68%</b></div><div class="r-prog"><i data-val="68"></i></div></div>
@@ -153,39 +189,77 @@
           </div>
         </div>
       </div>
-      <div class="cmp-card">
+      <div class="cmp-card c2">
         <h3>Feedback</h3>
         <div class="r-toast"><span class="r-tick">✓</span><span><b>Application sent</b><span>We'll be in touch within a day.</span></span></div>
       </div>
-      <div class="cmp-card">
-        <h3>Data</h3>
-        <table class="r-table">
-          <thead><tr><th>Cohort</th><th>Weeks</th><th>Status</th></tr></thead>
-          <tbody>
-            <tr><td>Data Analytics</td><td>12</td><td><span class="r-badge r-badge--g"><span class="d"></span>Open</span></td></tr>
-            <tr><td>Data Science</td><td>24</td><td><span class="r-badge r-badge--g"><span class="d"></span>Open</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-    <div class="cmp-more" data-reveal>
-      <a class="btn btn--ghost" href="design-system.html#components">See all 20, live &amp; interactive</a>
-    </div>
+      <a class="cmp-card c2" href="design-system.html#components" style="text-decoration:none; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:10px;">
+        <h3 style="margin:0">All 20 components</h3>
+        <span style="font-family:var(--font-display);font-weight:900;font-size:clamp(20px,2.4vw,30px);color:var(--text-strong);line-height:1.05;letter-spacing:-.02em">Live &amp; interactive&nbsp;→</span>
+        <span style="font-size:13px;color:var(--text-muted)">Accordion, Dialog, Drawer, Carousel, Tooltip…</span>
+      </a>
   </div>
 </section>
 
 <!-- ============ EXAMPLES ============ -->
 <section class="sec" id="examples">
   <div class="ex-head" data-reveal>
-    <p class="kicker"><span class="idx">04</span>In practice</p>
-    <h2 class="h2">What you get<br>when you apply it.</h2>
-    <p class="lead">Real screens composed from the same tokens and components — nothing custom, nothing off-brand.</p>
+    <p class="kicker"><span class="idx">03</span>In practice</p>
+    <h2 class="h2">One system.<br>Every kind of output.</h2>
+    <p class="lead">Decks, social posts, and product screens — all generated from the same tokens, type, and components. Nothing custom, nothing off-brand.</p>
   </div>
-  <div class="ex-track">
-    <div class="ex-panel">
+
+  <!-- DECKS -->
+  <div class="ex-group" data-reveal-group>
+    <div class="ex-gh"><span class="ex-gh__n">A</span><span class="ex-gh__t">Decks &amp; presentations</span><span class="ex-gh__line"></span><span class="ex-gh__fmt">16 : 9 · PPTX-ready</span></div>
+    <div class="ex-row ex-row--deck">
+      <div class="ex-slide ex-slide--title">
+        <div class="lg"><img src="assets/logo/colaberry-horizontal-white.png" alt="Colaberry"></div>
+        <h4>Future-proof your career in data &amp; AI</h4>
+        <div class="meta"><span>Investor Briefing</span><span>Q2 2026</span></div>
+      </div>
+      <div class="ex-slide ex-slide--data">
+        <p class="sh">Graduate outcomes</p>
+        <div class="bars">
+          <i data-l="'23" style="height:52%;background:var(--chart-1)"></i>
+          <i data-l="'24" style="height:68%;background:var(--chart-3)"></i>
+          <i data-l="'25" style="height:84%;background:var(--chart-2)"></i>
+          <i data-l="'26" style="height:97%;background:var(--chart-4)"></i>
+        </div>
+        <p class="ex-sub" style="margin:18px 0 0">5,000+ careers changed · 49 countries</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOCIAL -->
+  <div class="ex-group" data-reveal-group>
+    <div class="ex-gh"><span class="ex-gh__n">B</span><span class="ex-gh__t">Social posts</span><span class="ex-gh__line"></span><span class="ex-gh__fmt">1:1 feed · 9:16 story</span></div>
+    <div class="ex-row ex-row--social">
+      <div class="ex-post ex-post--cherry">
+        <span class="tag">Now enrolling</span>
+        <h4>Your data career starts here.</h4>
+        <span class="pill">Apply now →</span>
+      </div>
+      <div class="ex-post ex-post--cream">
+        <img class="lgm" src="assets/logo/colaberry-horizontal.png" alt="Colaberry">
+        <h4>No degree.<br>No problem.</h4>
+        <span class="pill">Free info session</span>
+      </div>
+      <div class="ex-story">
+        <span class="tag">Spring cohort</span>
+        <h4>12 weeks to job-ready.</h4>
+        <span class="pill">Swipe up</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEB -->
+  <div class="ex-group" data-reveal-group>
+    <div class="ex-gh"><span class="ex-gh__n">C</span><span class="ex-gh__t">Web pages</span><span class="ex-gh__line"></span><span class="ex-gh__fmt">Responsive · light &amp; dark</span></div>
+    <div class="ex-row ex-row--web">
       <div class="ex-frame">
         <div class="ex-bar"><i></i><i></i><i></i><span>sign-in.html</span></div>
-        <div class="ex-body" style="max-width:420px;margin:0 auto;">
+        <div class="ex-body">
           <p class="ex-title" style="text-align:center">Welcome back</p>
           <p class="ex-sub" style="text-align:center">Sign in to continue your data journey.</p>
           <label class="r-label">Email</label>
@@ -197,8 +271,6 @@
           <button class="r-btn" style="width:100%">Sign in</button>
         </div>
       </div>
-    </div>
-    <div class="ex-panel">
       <div class="ex-frame">
         <div class="ex-bar"><i></i><i></i><i></i><span>pricing.html</span></div>
         <div class="ex-body">
@@ -206,13 +278,11 @@
           <p class="ex-sub">Pick a program; scholarships available for both.</p>
           <div class="ex-cards3">
             <div class="ex-price"><b>Data Analytics</b><span class="p">$1,999</span><button class="r-btn r-btn--blue" style="width:100%">Choose</button></div>
-            <div class="ex-price feat"><b>Analytics + Accelerator</b><span class="p">$12,000</span><button class="r-btn" style="width:100%">Choose</button></div>
+            <div class="ex-price feat"><b>+ Accelerator</b><span class="p">$12k</span><button class="r-btn" style="width:100%">Choose</button></div>
             <div class="ex-price"><b>Data Science</b><span class="p">$4,500</span><button class="r-btn r-btn--green" style="width:100%">Choose</button></div>
           </div>
         </div>
       </div>
-    </div>
-    <div class="ex-panel">
       <div class="ex-frame">
         <div class="ex-bar"><i></i><i></i><i></i><span>dashboard.html</span></div>
         <div class="ex-body">
@@ -222,12 +292,48 @@
             <div class="ex-stat"><b>68%</b><span>Complete</span></div>
             <div class="ex-stat"><b>12</b><span>Lessons left</span></div>
             <div class="ex-stat"><b>4.9</b><span>Avg. score</span></div>
-            <div class="ex-stat"><b>Apr 30</b><span>Cohort ends</span></div>
+            <div class="ex-stat"><b>Apr 30</b><span>Ends</span></div>
           </div>
           <div class="stack" style="display:flex;flex-direction:column;gap:12px">
             <div><div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--text-muted);margin-bottom:6px"><span>SQL fundamentals</span><b style="color:var(--text-strong)">90%</b></div><div class="r-prog r-prog--g"><i data-val="90"></i></div></div>
             <div><div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--text-muted);margin-bottom:6px"><span>Dashboards</span><b style="color:var(--text-strong)">55%</b></div><div class="r-prog"><i data-val="55"></i></div></div>
           </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BROCHURE -->
+  <div class="ex-group" data-reveal-group>
+    <div class="ex-gh"><span class="ex-gh__n">D</span><span class="ex-gh__t">Print &amp; brochures</span><span class="ex-gh__line"></span><span class="ex-gh__fmt">A4 · print-ready</span></div>
+    <div class="ex-row ex-row--brochure">
+      <div class="ex-broch">
+        <div class="ex-broch__back">
+          <img src="assets/logo/colaberry-horizontal.png" alt="Colaberry" style="height:20px">
+          <div>
+            <b style="display:block;font-family:var(--font-display);font-weight:900;font-size:15px;color:var(--text-strong);margin-bottom:6px">Get in touch</b>
+            <span style="font-size:11px;color:var(--text-muted);line-height:1.6">training.colaberry.com<br>Irving, TX</span>
+          </div>
+          <span style="font-size:9px;color:var(--text-subtle)">© 2026 Colaberry</span>
+        </div>
+        <div class="ex-broch__front">
+          <img src="assets/logo/colaberry-horizontal-white.png" alt="Colaberry" style="height:20px">
+          <h4>Future-proof your career in data &amp; AI</h4>
+          <span class="pill">Spring cohort</span>
+        </div>
+      </div>
+      <div class="ex-broch ex-broch--inside">
+        <div class="ex-broch__col">
+          <b style="font-family:var(--font-display);font-weight:900;font-size:14px;color:var(--text-strong)">Why Colaberry</b>
+          <span class="ln"><i style="background:var(--green-500)"></i>Instructor-led classes</span>
+          <span class="ln"><i style="background:var(--blue-500)"></i>1:1 mentorship</span>
+          <span class="ln"><i style="background:var(--red-500)"></i>A year of job support</span>
+        </div>
+        <div class="ex-broch__col">
+          <b style="font-family:var(--font-display);font-weight:900;font-size:14px;color:var(--text-strong)">Programs</b>
+          <span class="prog" style="border-top-color:var(--blue-500)">Data Analytics · 12 wks</span>
+          <span class="prog" style="border-top-color:var(--green-500)">Data Science · 24 wks</span>
+          <span class="prog" style="border-top-color:var(--red-500)">Career Accelerator</span>
         </div>
       </div>
     </div>
@@ -238,7 +344,7 @@
 <section class="sec" id="start" style="padding-top: 0;">
   <div class="wrap">
     <div data-reveal>
-      <p class="kicker"><span class="idx">05</span>Get started</p>
+      <p class="kicker"><span class="idx">04</span>Get started</p>
       <h2 class="h2">Build with it<br>in one line.</h2>
       <p class="lead">Prompt Claude in plain English, or wire the tokens and components into your own codebase.</p>
     </div>
@@ -297,7 +403,6 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://unpkg.com/three@0.158.0/build/three.min.js"></script>
 <script src="landing.js"></script>
 </body>
 </html>

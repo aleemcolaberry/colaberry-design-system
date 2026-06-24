@@ -1,4 +1,3 @@
-<!-- @startingPoint section="Brand" subtitle="Living design-system reference page" viewport="1280x900" -->
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
@@ -143,6 +142,34 @@
   .ds-aud li .cb-i { font-size: 15px; color: var(--green-600); margin-top: 1px; flex: none; }
   .ds-give { margin-top: 8px; }
 
+  /* Data-viz swatches */
+  .ds-chart-row { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; margin-bottom: 22px; }
+  .ds-chart-sw { height: 64px; border-radius: var(--radius-md); border: none; cursor: pointer; position: relative; transition: transform var(--dur-fast) var(--ease-out); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; font-family: var(--font-mono); font-size: 10px; color: rgba(255,255,255,.92); }
+  .ds-chart-sw:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .ds-scales { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .ds-scale-lbl { font-family: var(--font-mono); font-size: 11px; color: var(--text-subtle); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; }
+  .ds-scale { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; height: 44px; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border-subtle); }
+  .ds-scale button { border: none; cursor: pointer; padding: 0; }
+  @media (max-width: 900px) { .ds-chart-row { grid-template-columns: repeat(4, 1fr); } .ds-scales { grid-template-columns: 1fr; } }
+
+  /* Design principles */
+  .ds-princ { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .ds-princ__card { border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); background: var(--surface-card); padding: 24px; }
+  .ds-princ__ic { width: 44px; height: 44px; border-radius: var(--radius-lg); display: grid; place-items: center; color: #fff; margin-bottom: 16px; }
+  .ds-princ__ic .cb-i { font-size: 22px; }
+  .ds-princ__card h3 { margin: 0 0 8px; font-size: var(--fs-h4); }
+  .ds-princ__card p { margin: 0; font-size: 14px; color: var(--text-muted); line-height: 1.55; }
+  @media (max-width: 900px) { .ds-princ { grid-template-columns: 1fr; } }
+
+  /* Accessibility guideline grid */
+  .ds-a11y-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 28px 0 0; }
+  .ds-a11y-card { border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 20px 22px; background: var(--surface-card); }
+  .ds-a11y-card h4 { margin: 0 0 12px; font-size: var(--fs-body); display: flex; align-items: center; gap: 10px; }
+  .ds-a11y-card h4 .cb-i { color: var(--green-600); font-size: 19px; }
+  .ds-a11y-card ul { margin: 0; padding-left: 18px; }
+  .ds-a11y-card li { font-size: 13.5px; color: var(--text-body); margin-bottom: 7px; line-height: 1.5; }
+  @media (max-width: 900px) { .ds-a11y-grid { grid-template-columns: 1fr; } }
+
   /* In-page doc viewers */
   .ds-docs { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
   .ds-doc { border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); overflow: hidden; background: var(--surface-card); display: flex; flex-direction: column; min-width: 0; }
@@ -181,6 +208,13 @@
   .ds-principle h4 { margin: 12px 0 6px; font-size: var(--fs-body-sm); color: var(--text-strong); }
   .ds-principle p { margin: 0; font-size: 12.5px; color: var(--text-muted); line-height: 1.5; }
   .ds-motion-panel { border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); padding: 24px; background: var(--surface-card); }
+  .ds-recipes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .ds-recipe { border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 18px; background: var(--surface-card); }
+  .ds-recipe__tag { display: inline-block; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--red-600); background: var(--surface-brand-subtle); padding: 3px 9px; border-radius: var(--radius-pill); margin-bottom: 12px; }
+  .ds-recipe b { display: block; font-size: var(--fs-body); color: var(--text-strong); margin-bottom: 6px; }
+  .ds-recipe p { margin: 0; font-size: 12.5px; color: var(--text-muted); line-height: 1.55; }
+  .ds-recipe code { font-family: var(--font-mono); font-size: .92em; color: var(--text-body); }
+  @media (max-width: 900px) { .ds-recipes { grid-template-columns: 1fr; } }
   .ds-motion-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 16px; }
   .ds-motion-head h4 { margin: 0; font-size: var(--fs-body); color: var(--text-strong); }
   .ds-replay { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-body); font-size: 13px; font-weight: var(--fw-medium); color: var(--text-strong); background: var(--surface-sunken); border: 1px solid var(--border-default); border-radius: var(--radius-pill); padding: 7px 14px; cursor: pointer; transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
@@ -286,6 +320,7 @@
     <nav class="ds-nav" id="dsNav">
       <a href="index.html"><span class="cb-i"><i data-lucide="sparkles"></i></span>Landing page</a>
       <a href="#overview"><span class="cb-i"><i data-lucide="home"></i></span>Overview</a>
+      <a href="#principles"><span class="cb-i"><i data-lucide="compass"></i></span>Principles</a>
       <a href="#setup"><span class="cb-i"><i data-lucide="rocket"></i></span>Get Started</a>
       <a href="#logo"><span class="cb-i"><i data-lucide="cherry"></i></span>Logo</a>
       <a href="#theme"><span class="cb-i"><i data-lucide="contrast"></i></span>Theme</a>
@@ -319,8 +354,42 @@
         <div class="ds-meta">
           <div><strong>3</strong>brand hues</div>
           <div><strong>20</strong>components</div>
-          <div><strong>17</strong>foundation cards</div>
+          <div><strong>245</strong>design tokens</div>
           <div><strong>WCAG 2.2</strong>audited</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRINCIPLES -->
+    <section class="ds-sec" id="principles">
+      <p class="ds-sec__eyebrow">Foundations</p>
+      <h2>Design principles</h2>
+      <p class="ds-sec__lead">Five beliefs that guide every decision in this system — the “why” behind the tokens and components. When a call is ambiguous, these break the tie.</p>
+      <div class="ds-princ">
+        <div class="ds-princ__card">
+          <span class="ds-princ__ic" style="background:var(--red-500)"><span class="cb-i"><i data-lucide="heart-handshake"></i></span></span>
+          <h3>Inclusive by default</h3>
+          <p>Built for every background and ability. Accessibility, plain language, and generous touch targets are requirements, not extras.</p>
+        </div>
+        <div class="ds-princ__card">
+          <span class="ds-princ__ic" style="background:var(--green-600)"><span class="cb-i"><i data-lucide="sprout"></i></span></span>
+          <h3>Warm, not loud</h3>
+          <p>Encouraging and human. Soft shapes, gentle motion, and friendly copy — confidence without hype or noise.</p>
+        </div>
+        <div class="ds-princ__card">
+          <span class="ds-princ__ic" style="background:var(--blue-500)"><span class="cb-i"><i data-lucide="bar-chart-3"></i></span></span>
+          <h3>Clarity over decoration</h3>
+          <p>We teach data — so we respect it. Content and numbers lead; ornament earns its place or it's cut.</p>
+        </div>
+        <div class="ds-princ__card">
+          <span class="ds-princ__ic" style="background:var(--blue-600)"><span class="cb-i"><i data-lucide="layers"></i></span></span>
+          <h3>One system, many makers</h3>
+          <p>Semantic tokens and reusable components mean a marketer, a developer, and an AI agent all produce the same brand.</p>
+        </div>
+        <div class="ds-princ__card">
+          <span class="ds-princ__ic" style="background:var(--red-600)"><span class="cb-i"><i data-lucide="anchor"></i></span></span>
+          <h3>Consistent &amp; constant</h3>
+          <p>The cherry accent never changes; foreground inverts with the background. Predictable rules make trustworthy products.</p>
         </div>
       </div>
     </section>
@@ -438,6 +507,20 @@ python3 -m http.server 8000</code></div>
 
       <h3 class="ds-h3">Semantic tokens</h3>
       <div class="ds-semantic" id="semanticTokens"></div>
+
+      <h3 class="ds-h3">Data visualization</h3>
+      <p style="font-size:14px;color:var(--text-muted);margin:0 0 16px;max-width:62ch">We teach data — so charts are first-class. An 8-series categorical palette (ordered for maximum adjacent separation and color-blind safety) plus single-hue sequential and cherry↔leaf diverging scales. Click any swatch to copy.</p>
+      <div class="ds-chart-row" id="chartCats"></div>
+      <div class="ds-scales">
+        <div>
+          <div class="ds-scale-lbl">Sequential</div>
+          <div class="ds-scale" id="seqScale"></div>
+        </div>
+        <div>
+          <div class="ds-scale-lbl">Diverging</div>
+          <div class="ds-scale" id="divScale"></div>
+        </div>
+      </div>
     </section>
 
     <!-- TYPE -->
@@ -490,23 +573,38 @@ python3 -m http.server 8000</code></div>
 
       <h3 class="ds-h3">Easing</h3>
       <div class="ds-motion-panel">
-        <div class="ds-motion-head"><h4>The three curves</h4><button class="ds-replay" data-replay><span class="cb-i"><i data-lucide="rotate-cw"></i></span>Replay</button></div>
+        <div class="ds-motion-head"><h4>The easing scale</h4><button class="ds-replay" data-replay><span class="cb-i"><i data-lucide="rotate-cw"></i></span>Replay</button></div>
         <div class="ds-ease">
-          <div class="ds-track-row"><div class="ds-track-lbl"><b>ease-out</b>--ease-out</div><div class="ds-track"><span class="ds-dot" data-ease="var(--ease-out)"></span></div></div>
-          <div class="ds-track-row"><div class="ds-track-lbl"><b>spring</b>--ease-spring</div><div class="ds-track"><span class="ds-dot g" data-ease="var(--ease-spring)"></span></div></div>
-          <div class="ds-track-row"><div class="ds-track-lbl"><b>in-out</b>--ease-in-out</div><div class="ds-track"><span class="ds-dot b" data-ease="var(--ease-in-out)"></span></div></div>
+          <div class="ds-track-row"><div class="ds-track-lbl"><b>ease-out</b>enter · hover · expand</div><div class="ds-track"><span class="ds-dot" data-ease="var(--ease-out)"></span></div></div>
+          <div class="ds-track-row"><div class="ds-track-lbl"><b>emphasized</b>hero reveals</div><div class="ds-track"><span class="ds-dot" data-ease="var(--ease-emphasized)"></span></div></div>
+          <div class="ds-track-row"><div class="ds-track-lbl"><b>spring</b>affirmations</div><div class="ds-track"><span class="ds-dot g" data-ease="var(--ease-spring)"></span></div></div>
+          <div class="ds-track-row"><div class="ds-track-lbl"><b>in</b>exits — accelerate</div><div class="ds-track"><span class="ds-dot b" data-ease="var(--ease-in)"></span></div></div>
+          <div class="ds-track-row"><div class="ds-track-lbl"><b>in-out</b>move &amp; return</div><div class="ds-track"><span class="ds-dot b" data-ease="var(--ease-in-out)"></span></div></div>
         </div>
-        <div class="ds-note" style="margin-top:20px"><span class="cb-i"><i data-lucide="info"></i></span><span><b style="color:var(--text-strong)">ease-out</b> for almost everything (enter, hover, expand) · <b style="color:var(--text-strong)">spring</b> for confirmations (a checkmark, a toggle) · <b style="color:var(--text-strong)">in-out</b> for things that move and return.</span></div>
+        <div class="ds-note" style="margin-top:20px"><span class="cb-i"><i data-lucide="info"></i></span><span><b style="color:var(--text-strong)">ease-out</b> is the workhorse (enter, hover, expand) · <b style="color:var(--text-strong)">emphasized</b> for big hero moments · <b style="color:var(--text-strong)">spring</b> for confirmations (a check, a toggle) · <b style="color:var(--text-strong)">in</b> for exits · <b style="color:var(--text-strong)">in-out</b> for things that move and return. Never <code>linear</code> or hard bounces.</span></div>
       </div>
 
       <h3 class="ds-h3">Duration</h3>
       <div class="ds-motion-panel">
-        <div class="ds-motion-head"><h4>Watch them finish at different speeds</h4><button class="ds-replay" data-replay><span class="cb-i"><i data-lucide="rotate-cw"></i></span>Replay</button></div>
+        <div class="ds-motion-head"><h4>Scaled to travel distance</h4><button class="ds-replay" data-replay><span class="cb-i"><i data-lucide="rotate-cw"></i></span>Replay</button></div>
         <div class="ds-dur">
+          <div class="ds-track-row"><div class="ds-track-lbl"><b>instant · 90ms</b>tick, ripple</div><div class="ds-track"><span class="ds-dot" data-dur="var(--dur-instant)"></span></div></div>
           <div class="ds-track-row"><div class="ds-track-lbl"><b>fast · 140ms</b>hovers, toggles</div><div class="ds-track"><span class="ds-dot" data-dur="var(--dur-fast)"></span></div></div>
           <div class="ds-track-row"><div class="ds-track-lbl"><b>base · 220ms</b>most transitions</div><div class="ds-track"><span class="ds-dot" data-dur="var(--dur-base)"></span></div></div>
           <div class="ds-track-row"><div class="ds-track-lbl"><b>slow · 360ms</b>entrances, overlays</div><div class="ds-track"><span class="ds-dot" data-dur="var(--dur-slow)"></span></div></div>
+          <div class="ds-track-row"><div class="ds-track-lbl"><b>slower · 560ms</b>hero choreography</div><div class="ds-track"><span class="ds-dot" data-dur="var(--dur-slower)"></span></div></div>
         </div>
+      </div>
+
+      <h3 class="ds-h3">Motion recipes</h3>
+      <p style="font-size:14px;color:var(--text-muted);margin:0 0 16px;max-width:62ch">Reusable patterns — the same building blocks every component and page uses, so motion feels like one hand drew it.</p>
+      <div class="ds-recipes">
+        <div class="ds-recipe"><span class="ds-recipe__tag">Enter</span><b>Fade &amp; rise</b><p>opacity 0→1 + translateY <code>--motion-rise</code>→0 · <code>--dur-slow</code> · ease-out</p></div>
+        <div class="ds-recipe"><span class="ds-recipe__tag">Sequence</span><b>Stagger</b><p>each child delayed <code>--stagger</code> (70ms) — lists, grids, hero lines</p></div>
+        <div class="ds-recipe"><span class="ds-recipe__tag">Overlay</span><b>Scrim + scale</b><p>scrim fades; panel scales 0.96→1 · <code>--dur-slow</code> · emphasized</p></div>
+        <div class="ds-recipe"><span class="ds-recipe__tag">Confirm</span><b>Spring pop</b><p>scale 0.6→1 with <code>--ease-spring</code> · checkmarks, toggles only</p></div>
+        <div class="ds-recipe"><span class="ds-recipe__tag">Loading</span><b>Shimmer</b><p>skeleton sweep, ~1.4s loop — the one allowed continuous motion</p></div>
+        <div class="ds-recipe"><span class="ds-recipe__tag">Exit</span><b>Fade &amp; fall</b><p>opacity 1→0 + slight translateY · <code>--dur-fast</code> · ease-in</p></div>
       </div>
 
       <h3 class="ds-h3">Interactive states — hover, press &amp; focus</h3>
@@ -580,6 +678,45 @@ python3 -m http.server 8000</code></div>
         <thead><tr><th>Pairing</th><th>Sample</th><th>Ratio</th><th>Verdict</th></tr></thead>
         <tbody id="a11yRows"></tbody>
       </table>
+
+      <h3 class="ds-h3">Beyond contrast</h3>
+      <p style="font-size:14px;color:var(--text-muted);margin:0 0 4px;max-width:62ch">Contrast is necessary but not sufficient. Every component in this system is built to these four pillars — and you should hold your own UI to them too.</p>
+      <div class="ds-a11y-grid">
+        <div class="ds-a11y-card">
+          <h4><span class="cb-i"><i data-lucide="keyboard"></i></span>Keyboard</h4>
+          <ul>
+            <li>Everything interactive is reachable and operable with Tab / Shift+Tab / Enter / Space.</li>
+            <li>Dialogs &amp; drawers trap focus and restore it to the trigger on close.</li>
+            <li>Esc closes overlays; arrow keys drive the carousel and pagination.</li>
+            <li>No keyboard traps; logical, source-order focus.</li>
+          </ul>
+        </div>
+        <div class="ds-a11y-card">
+          <h4><span class="cb-i"><i data-lucide="focus"></i></span>Focus</h4>
+          <ul>
+            <li>A visible 3px berry-blue ring (<code>--focus-ring</code>) on every focusable element.</li>
+            <li>Shown on <code>:focus-visible</code> — keyboard users see it, mouse users aren't distracted.</li>
+            <li>Focus is never removed without an equally clear replacement.</li>
+          </ul>
+        </div>
+        <div class="ds-a11y-card">
+          <h4><span class="cb-i"><i data-lucide="pointer"></i></span>Touch &amp; targets</h4>
+          <ul>
+            <li>Interactive targets are at least <strong>44×44px</strong> (<code>--target-min</code>) — exceeds WCAG 2.2 (24px).</li>
+            <li>Buttons share a 48px control height; inputs match for tidy forms.</li>
+            <li>Adequate spacing so neighbouring targets aren't mis-tapped.</li>
+          </ul>
+        </div>
+        <div class="ds-a11y-card">
+          <h4><span class="cb-i"><i data-lucide="ear"></i></span>Semantics &amp; motion</h4>
+          <ul>
+            <li>Native elements first; ARIA roles/labels where needed (dialogs, switches, icon buttons).</li>
+            <li>State conveyed by more than color (icons, text, dots).</li>
+            <li>All motion respects <code>prefers-reduced-motion</code> and degrades to fades.</li>
+            <li>Images carry <code>alt</code>; decorative art is <code>aria-hidden</code>.</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <!-- LOGO RULES -->
@@ -608,6 +745,12 @@ python3 -m http.server 8000</code></div>
         <div class="ds-asset"><div class="ds-asset__prev"><img src="assets/logo/export/icon-192.png"></div><span class="ds-asset__name">app-icon</span><span class="ds-asset__meta">180 / 192 / 512</span></div>
         <div class="ds-asset"><div class="ds-asset__prev"><img src="assets/logo/export/favicon-48.png"></div><span class="ds-asset__name">favicon.ico</span><span class="ds-asset__meta">16 / 32 / 48</span></div>
         <div class="ds-asset"><div class="ds-asset__prev"><img src="assets/logo/export/square-400.png"></div><span class="ds-asset__name">square</span><span class="ds-asset__meta">400 / 600</span></div>
+      </div>
+      <h3 class="ds-h3">Tokens for tooling</h3>
+      <p style="font-size:14px;color:var(--text-muted);margin:0 0 14px;max-width:60ch">All 245 tokens (+ dark overrides) as JSON — drop into Style Dictionary, Figma Tokens, or Tailwind. Plus the raw CSS token files.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="ds-dl" style="margin:0" href="tokens.json" download="tokens.json"><span class="cb-i"><i data-lucide="braces"></i></span>tokens.json</a>
+        <a class="ds-dl ds-dl--alt" style="margin:0" href="styles.css" download="styles.css"><span class="cb-i"><i data-lucide="file-code"></i></span>styles.css</a>
       </div>
     </section>
 
@@ -706,6 +849,13 @@ SEM.forEach(([v,name])=>{
   d.innerHTML='<span class="ds-tok__chip" style="background:var('+v+')"></span><span><span class="ds-tok__name">'+v+'</span><br><span class="ds-tok__val">'+name+'</span></span>';
   semWrap.appendChild(d);
 });
+// Data-viz swatches
+const chartWrap=document.getElementById('chartCats');
+for(let i=1;i<=8;i++){ const v='--chart-'+i; const b=document.createElement('button'); b.className='ds-chart-sw'; b.style.background='var('+v+')'; b.textContent=i; b.dataset.copy=v; chartWrap.appendChild(b); }
+const seqWrap=document.getElementById('seqScale');
+for(let i=1;i<=6;i++){ const v='--seq-'+i; const b=document.createElement('button'); b.style.background='var('+v+')'; b.dataset.copy=v; seqWrap.appendChild(b); }
+const divWrap=document.getElementById('divScale');
+['--div-neg-2','--div-neg-1','--div-mid','--div-pos-1','--div-pos-2'].forEach(v=>{ const b=document.createElement('button'); b.style.background='var('+v+')'; b.dataset.copy=v; divWrap.appendChild(b); });
 const SP=[['1','4'],['2','8'],['3','12'],['4','16'],['6','24'],['8','32'],['12','48'],['16','64'],['20','80'],['24','96']];
 const spWrap=document.getElementById('spaceScale');
 SP.forEach(([t,px])=>{ const c=document.createElement('div'); c.className='ds-cell'; c.innerHTML='<div class="ds-bar" style="width:'+px+'px;height:'+px+'px"></div><span class="v">'+px+'</span>'; spWrap.appendChild(c); });

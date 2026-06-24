@@ -2,8 +2,6 @@ import * as React from 'react';
 
 /**
  * Colaberry button. Cherry-red primary by default.
- *
- * @startingPoint section="Core" subtitle="Pill button — cherry / green / blue, outline, ghost, link" viewport="700x220"
  */
 export interface ButtonProps extends React.HTMLAttributes<HTMLElement> {
   /** Visual style. @default "primary" */

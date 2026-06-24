@@ -61,6 +61,32 @@
   /* ---- Functional only (NOT brand palette) ---- */
   --amber-500: #E8920C;   /* warning — UI feedback only */
   --amber-50:  #FCF1DD;
+  --purple-500: #7A5AF0;  /* data-viz extension only */
+  --teal-500:   #2BA39A;  /* data-viz extension only */
+
+  /* ============================================================
+     DATA VISUALIZATION palette
+     For a data-science school: chart colors built from the brand
+     hues + a few extensions, ordered for max adjacent separation
+     and color-blind safety. Use --chart-N in order. Never use raw
+     brand ramps for series — these are tuned for charts.
+     ============================================================ */
+  --chart-1: #367895;  /* berry blue */
+  --chart-2: #FB2832;  /* cherry red */
+  --chart-3: #5BA63C;  /* leaf green */
+  --chart-4: #E8920C;  /* amber */
+  --chart-5: #7A5AF0;  /* violet */
+  --chart-6: #2BA39A;  /* teal */
+  --chart-7: #C2185B;  /* magenta */
+  --chart-8: #6B6B6B;  /* neutral */
+
+  /* Sequential (single-hue, low→high) — berry blue */
+  --seq-1: #EAF2F6; --seq-2: #C2DAE6; --seq-3: #8FBBCF;
+  --seq-4: #5A97B4; --seq-5: #367895; --seq-6: #244F62;
+
+  /* Diverging (negative ↔ neutral ↔ positive) — cherry → leaf */
+  --div-neg-2: #C20E1E; --div-neg-1: #FD5760; --div-mid: #F1F1F0;
+  --div-pos-1: #8AC759; --div-pos-2: #468A2E;
 
   /* ============================================================
      SEMANTIC ALIASES — light theme (default)
@@ -148,7 +174,7 @@
   --text-muted:     var(--neutral-400);
   --text-subtle:    var(--neutral-500);
   --text-on-accent: var(--neutral-0);
-  --text-on-inverse:var(--neutral-900);
+  --text-on-inverse:var(--neutral-0);
   --text-link:      var(--blue-300);
   --text-link-hover:var(--blue-200);
 
@@ -167,6 +193,12 @@
   --status-danger:     var(--red-400);
   --status-info:       var(--blue-300);
   --status-warning:    var(--amber-500);
+
+  /* Data-viz — brighter series for dark surfaces */
+  --chart-1: #5AA8C4; --chart-2: #FF6B72; --chart-3: #8AC759; --chart-4: #F0A93A;
+  --chart-5: #9B83F5; --chart-6: #44C0B6; --chart-7: #E85C92; --chart-8: #B4B4B4;
+  --seq-1: #1A3947; --seq-2: #244F62; --seq-3: #367895;
+  --seq-4: #5A97B4; --seq-5: #8FBBCF; --seq-6: #C2DAE6;
 
   --focus-ring: 0 0 0 3px color-mix(in srgb, var(--blue-300) 50%, transparent);
 }
