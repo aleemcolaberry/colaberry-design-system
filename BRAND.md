@@ -114,6 +114,11 @@ Claude can scaffold **production-ready, on-brand UI** because the tokens and com
 **The golden rule for any prompt:** start with *"Using the Colaberry design system, …"* and describe the
 outcome. The system supplies the rest.
 
+**See it applied:** the [worked example in the README](README.md#in-production--a-worked-example) walks
+a real product redesign on this system — a portal course card rebuilt as a bento layout — and lays out
+the repeatable **critique-led method** (anchor → information architecture → layout system → decide →
+accessibility → polish → approve) you can run on any page.
+
 ---
 
 ## Logo
